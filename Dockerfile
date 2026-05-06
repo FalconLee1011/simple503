@@ -1,6 +1,11 @@
-FROM nginx:stable-alpine
+FROM node:22.16-alpine
 
-COPY ./index.html /usr/share/nginx/html/index.html
-COPY ./default.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+WORKDIR /app
+
+COPY . .
+RUN npm ci
+RUN npm i -g serve
+RUN npm run build
+
+EXPOSE 3000
+CMD [ "serve", "-s", "." ]
